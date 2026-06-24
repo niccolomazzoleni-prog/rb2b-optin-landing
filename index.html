@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started — RB2B</title>
+  <meta name="description" content="Identify anonymous website visitors in real-time. Get full LinkedIn profiles delivered to Slack for every US visitor — free, no credit card required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* === DESIGN TOKENS === */
+    :root {
+      --dark:        #0c1316;
+      --darker:      #070d10;
+      --green:       #52ff00;
+      --green-hover: #3fd600;
+      --blue:        #2d62ff;
+      --white:       #ffffff;
+      --off-white:   #f6f6f6;
+      --neutral:     #aaaaaa;
+      --error-red:   #ff3b3b;
+      --border:      rgba(255,255,255,0.1);
+      --input-bg:    rgba(255,255,255,0.05);
+      --font:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background-color: var(--darker);
+      color: var(--white);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* === NOISE OVERLAY === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === BACKGROUND GLOW === */
+    .bg-glow {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(82,255,0,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === MAIN WRAPPER === */
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* === EYEBROW === */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(82, 255, 0, 0.08);
+      border: 1px solid rgba(82, 255, 0, 0.25);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* === HEADLINE === */
+    .headline {
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+    }
+
+    .headline em {
+      font-style: normal;
+      color: var(--white);
+    }
+
+    /* === SUBHEADLINE === */
+    .subhead {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--neutral);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    .subhead strong {
+      color: var(--off-white);
+      font-weight: 600;
+    }
+
+    /* === FORM === */
+    .form-wrap {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .email-input {
+      width: 100%;
+      height: 56px;
+      padding: 0 1.25rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 400;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    .email-input::placeholder { color: rgba(255,255,255,0.35); }
+
+    .email-input:focus {
+      border-color: rgba(82, 255, 0, 0.5);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .email-input.error {
+      border-color: var(--error-red);
+    }
+
+    .cta-button {
+      height: 56px;
+      padding: 0 1.75rem;
+      background: var(--green);
+      color: #000;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .cta-button:hover  { background: var(--green-hover); }
+    .cta-button:active { transform: scale(0.98); }
+
+    .form-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      min-height: 1.4rem;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .error-msg {
+      font-size: 0.78rem;
+      color: var(--error-red);
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* === TRUST === */
+    .trust {
+      margin-top: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .trust-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .trust-quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.45);
+      max-width: 420px;
+      line-height: 1.6;
+    }
+
+    .trust-author {
+      font-style: normal;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .trust-stat-row {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .trust-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      font-weight: 500;
+    }
+
+    /* === DIVIDER === */
+    .divider {
+      width: 100%;
+      max-width: 520px;
+      height: 1px;
+      background: var(--border);
+      margin: 3rem 0;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 540px) {
+      .form-row {
+        flex-direction: column;
+      }
+      .cta-button {
+        width: 100%;
+        height: 52px;
+      }
+      .email-input {
+        height: 52px;
+      }
+      .trust-stat-row {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="page">
+
+    <!-- EYEBROW -->
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Free — No credit card required
+    </div>
+
+    <!-- HEADLINE -->
+    <h1 class="headline">
+      See exactly <em>who's</em><br />visiting your website
+    </h1>
+
+    <!-- SUBHEAD -->
+    <p class="subhead">
+      RB2B identifies anonymous US visitors and sends their
+      <strong>full LinkedIn profile to Slack</strong> — in real time.
+      Turn anonymous traffic into pipeline in under 5 minutes.
+    </p>
+
+    <!-- FORM -->
+    <div class="form-wrap">
+      <form id="signup-form" novalidate>
+        <div class="form-row">
+          <div class="input-wrap">
+            <input
+              id="email-input"
+              class="email-input"
+              type="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <button type="submit" class="cta-button">Start for free</button>
+        </div>
+        <div class="form-meta">
+          <span class="helper-text">Work email required</span>
+          <span class="error-msg" id="error-msg">Please use your work email address</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider"></div>
+
+    <!-- TRUST SIGNALS -->
+    <div class="trust">
+      <span class="trust-label">Trusted by 100,000+ websites</span>
+
+      <div class="trust-stat-row">
+        <div class="trust-stat">
+          <span class="stat-number">100K+</span>
+          <span class="stat-label">Active websites</span>
+        </div>
+        <div class="trust-stat">
+          <span class="stat-number">70–80%</span>
+          <span class="stat-label">Traffic identified</span>
+        </div>
+        <div class="trust-stat">
+          <span class="stat-number">&lt;5 min</span>
+          <span class="stat-label">Setup time</span>
+        </div>
+      </div>
+
+      <p class="trust-quote">
+        "We went live in 4 minutes and had our first lead in Slack before
+        the coffee finished brewing."
+        <br /><span class="trust-author">— Head of Growth, B2B SaaS</span>
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    const BLOCKED_DOMAINS = [
+      'gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com',
+      'live.com','msn.com','aol.com','protonmail.com','mail.com',
+      'ymail.com','googlemail.com','me.com','mac.com'
+    ]
+
+    const form    = document.getElementById('signup-form')
+    const input   = document.getElementById('email-input')
+    const errorEl = document.getElementById('error-msg')
+
+    function showError(msg) {
+      input.classList.add('error')
+      errorEl.textContent = msg
+      errorEl.classList.add('visible')
+    }
+
+    function clearError() {
+      input.classList.remove('error')
+      errorEl.classList.remove('visible')
+    }
+
+    input.addEventListener('input', clearError)
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault()
+      const email = input.value.trim()
+
+      if (!email || !email.includes('@')) {
+        showError('Please enter a valid email address')
+        return
+      }
+
+      const domain = email.split('@')[1].toLowerCase()
+
+      if (BLOCKED_DOMAINS.includes(domain)) {
+        showError('Please use your work email address')
+        return
+      }
+
+      window.location.href =
+        'https://app.rb2b.com/signup?email=' + encodeURIComponent(email)
+    })
+  </script>
+</body>
+</html>
